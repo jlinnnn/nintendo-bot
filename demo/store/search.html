@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock Store — Search</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 0; color: #333; }
+    header { background: #cc0000; color: #fff; padding: 18px 32px; font-size: 22px; font-weight: 700; }
+    .sub { padding: 20px 32px 0; color: #666; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; padding: 24px 32px 48px; }
+    .card { border: 1px solid #e6e6e6; border-radius: 10px; padding: 18px; transition: box-shadow .15s; }
+    .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+    .thumb { height: 120px; border-radius: 8px; background: linear-gradient(135deg,#00c3e3,#e60012); margin-bottom: 14px; }
+    a.product { color: #cc0000; text-decoration: none; font-weight: 600; display: block; line-height: 1.35; }
+    .price { margin-top: 8px; font-weight: 700; color: #111; }
+  </style>
+</head>
+<body>
+  <header>◎ Mock Store</header>
+  <div class="sub">Results for “nintendo switch 2” — <em>demo storefront (offline)</em></div>
+  <div class="grid">
+    <div class="card">
+      <div class="thumb"></div>
+      <a class="product" href="./p/switch-neon.html">Nintendo Switch with Neon Blue and Neon Red Joy-Con</a>
+      <div class="price">$299.99</div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#888,#444)"></div>
+      <a class="product" href="./p/switch-gray.html">Nintendo Switch with Gray Joy-Con</a>
+      <div class="price">$299.99</div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#ffcb05,#e60012)"></div>
+      <a class="product" href="./p/switch-oled.html">Nintendo Switch OLED Model</a>
+      <div class="price">$349.99</div>
+    </div>
+  </div>
+</body>
+</html>

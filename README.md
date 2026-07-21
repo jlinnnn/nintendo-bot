@@ -10,6 +10,29 @@ automation with Selenium.
 > queues, or bot protection, and it stops at the cart — checkout is left to you. Use it
 > responsibly and only on your own account.
 
+## Demo
+
+No Target account needed. The repo ships with an **offline mock storefront**, so you can
+watch the full flow — search → add to cart → decline coverage — run end to end using the
+exact same automation logic:
+
+```bash
+python target_bot.py --demo
+```
+
+```text
+[*] Demo mode: using bundled offline storefront.
+[*] Searching for: Neon Blue and Neon Red
+[+] Matched: Nintendo Switch with Neon Blue and Neon Red Joy-Con
+[+] Add to cart clicked.
+[+] Declined protection plan.
+[✓] Done. Item is in the cart — complete checkout manually.
+```
+
+| Search results | Added to cart |
+| -------------- | ------------- |
+| ![Search results](demo/screenshots/1-search.png) | ![Added to cart](demo/screenshots/3-added.png) |
+
 ## Features
 
 - Searches Target's results and scrolls to locate a product by name
@@ -59,6 +82,7 @@ python target_bot.py --product "Neon Blue and Neon Red" --watch --interval 30
 | `--product`  | `Neon Blue and Neon Red`    | Product name to match in search results       |
 | `--url`      | Target search URL           | Search results page to start from             |
 | `--headless` | off                         | Run Chrome without a visible window           |
+| `--demo`     | off                         | Run against the bundled offline mock storefront |
 | `--watch`    | off                         | Retry until the item is added to the cart     |
 | `--interval` | `30`                        | Seconds between attempts in `--watch` mode    |
 
@@ -79,8 +103,11 @@ left to the user.
 
 ```
 nintendo-bot/
-├── target_bot.py     # main automation script
-├── requirements.txt  # Python dependencies
+├── target_bot.py         # main automation script
+├── demo/
+│   ├── store/            # offline mock storefront (HTML)
+│   └── screenshots/      # README images
+├── requirements.txt      # Python dependencies
 ├── README.md
 ├── LICENSE
 └── .gitignore

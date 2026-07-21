@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nintendo Switch — Neon Blue and Neon Red</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 0; color: #333; }
+    header { background: #cc0000; color: #fff; padding: 18px 32px; font-size: 22px; font-weight: 700; }
+    .wrap { display: flex; gap: 40px; padding: 40px 32px; flex-wrap: wrap; }
+    .hero { flex: 1 1 320px; height: 300px; border-radius: 14px; background: linear-gradient(135deg,#00c3e3,#e60012); }
+    .info { flex: 1 1 320px; }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    .price { font-size: 28px; font-weight: 800; margin: 12px 0 24px; }
+    .in-stock { color: #008300; font-weight: 700; margin-bottom: 20px; }
+    button { font-size: 16px; font-weight: 700; border: none; border-radius: 999px; padding: 14px 40px; cursor: pointer; }
+    .add { background: #cc0000; color: #fff; }
+    .add:hover { background: #a30000; }
+
+    /* protection-plan modal */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; }
+    .overlay.show { display: flex; }
+    .modal { background: #fff; border-radius: 14px; padding: 28px; max-width: 420px; text-align: center; }
+    .modal h2 { margin: 0 0 10px; }
+    .modal p { color: #666; }
+    .decline { background: #eee; color: #333; margin-top: 12px; }
+    .decline:hover { background: #ddd; }
+
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: #008300; color: #fff; padding: 14px 26px; border-radius: 999px; font-weight: 700; display: none; }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>◎ Mock Store</header>
+  <div class="wrap">
+    <div class="hero"></div>
+    <div class="info">
+      <h1>Nintendo Switch with Neon Blue and Neon Red Joy-Con</h1>
+      <div class="price">$299.99</div>
+      <div class="in-stock">In stock</div>
+      <button class="add" onclick="document.getElementById('cov').classList.add('show')">Add to cart</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="cov">
+    <div class="modal">
+      <h2>Add a protection plan?</h2>
+      <p>2-year coverage for $34.99</p>
+      <button class="decline" onclick="declineCoverage()">Decline coverage</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✓ Added to cart — checkout to complete</div>
+
+  <script>
+    function declineCoverage() {
+      document.getElementById('cov').classList.remove('show');
+      document.getElementById('toast').classList.add('show');
+    }
+  </script>
+</body>
+</html>

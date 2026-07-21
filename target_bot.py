@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import pathlib
 import sys
 import time
 
@@ -32,6 +33,9 @@ DEFAULT_URL = (
     "https://www.target.com/s?searchTerm=nintendo+switch+2"
     "&category=0%7CAll%7Cmatchallpartial%7Call+categories&searchTermRaw=nintendo"
 )
+
+# Offline demo storefront bundled with the repo (same selectors as the live site).
+DEMO_URL = (pathlib.Path(__file__).parent / "demo" / "store" / "search.html").as_uri()
 
 ADD_TO_CART_XPATH = "//button[contains(., 'Add to cart')]"
 DECLINE_COVERAGE_XPATH = "//button[contains(., 'Decline coverage')]"
@@ -145,6 +149,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--url", default=DEFAULT_URL, help="Target search results URL.")
     parser.add_argument("--headless", action="store_true", help="Run Chrome headless.")
     parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Run against the bundled offline mock storefront instead of Target.",
+    )
+    parser.add_argument(
         "--watch",
         action="store_true",
         help="Keep retrying until the item is added to the cart.",
@@ -160,12 +169,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    url = DEMO_URL if args.demo else args.url
+    if args.demo:
+        print("[*] Demo mode: using bundled offline storefront.")
+
     driver = build_driver(headless=args.headless)
 
     try:
         while True:
             try:
-                if add_to_cart(driver, args.url, args.product):
+                if add_to_cart(driver, url, args.product):
                     print("[✓] Done. Item is in the cart — complete checkout manually.")
                     if not args.watch:
                         return 0
